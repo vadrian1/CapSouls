@@ -44,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
         totalVelocity = Vector3.zero;
         canDashNow = true;
         Cursor.lockState = CursorLockMode.Locked;
+        StartCoroutine(EnableAnimatorNextFrame());
     }
 
     private void OnEnable()
@@ -57,7 +58,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         horizontalLogic();
         verticalLogic();
@@ -237,5 +238,11 @@ public class PlayerMovement : MonoBehaviour
     public bool isDashing()
     {
         return iFrames;
-    } 
+    }
+
+    IEnumerator EnableAnimatorNextFrame()
+    {
+        yield return null; // wait one frame
+        GetComponent<Animator>().enabled = true;
+    }
 }
