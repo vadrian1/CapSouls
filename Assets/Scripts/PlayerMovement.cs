@@ -30,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     bool firstJump = false;
     bool canDashNow = true;
     bool iFrames = false;
+    bool frozen = false;
     float verticalVelocity;
     Vector3 horizontalVelocity;
     Vector3 totalVelocity;
@@ -44,7 +45,8 @@ public class PlayerMovement : MonoBehaviour
         totalVelocity = Vector3.zero;
         canDashNow = true;
         Cursor.lockState = CursorLockMode.Locked;
-        StartCoroutine(EnableAnimatorNextFrame());
+        EventBus.Subscribe<freezeEvent>(_Freeze);
+        EventBus.Subscribe<unfreezeEvent>(_Unfreeze);
     }
 
     private void OnEnable()
@@ -60,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (frozen) return;
         horizontalLogic();
         verticalLogic();
         dashLogic();
@@ -240,9 +243,13 @@ public class PlayerMovement : MonoBehaviour
         return iFrames;
     }
 
-    IEnumerator EnableAnimatorNextFrame()
+    void _Freeze(freezeEvent pevent)
     {
-        yield return null; // wait one frame
-        GetComponent<Animator>().enabled = true;
+        frozen = true;
+    }
+
+    void _Unfreeze(unfreezeEvent endevent)
+    {
+        frozen = false;
     }
 }

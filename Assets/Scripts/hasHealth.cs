@@ -5,6 +5,15 @@ using UnityEngine.SceneManagement;
 struct PlayerHitEvent
 {
     public float iFrameTime;
+    public int damage;
+}
+struct freezeEvent
+{
+
+}
+struct unfreezeEvent
+{
+    
 }
 public class hasHealth : MonoBehaviour
 {
@@ -16,6 +25,7 @@ public class hasHealth : MonoBehaviour
     bool isPlayer;
     bool invincible = false;
     int currentHealth;
+    int maxHealth;
     Animator animator;
     PlayerHitEvent hitEvent;
 
@@ -32,6 +42,7 @@ public class hasHealth : MonoBehaviour
         {
             isPlayer = true;
         }
+        maxHealth = startingHealth;
         currentHealth = startingHealth;
         hitEvent.iFrameTime = iFramesAfterHit;
     }
@@ -78,7 +89,9 @@ public class hasHealth : MonoBehaviour
                 Debug.Log("Attack Dodged!");
                 return;
             }
+            hitEvent.damage = damage;
             EventBus.Publish<PlayerHitEvent>(hitEvent);
+            EventBus.Publish<freezeEvent>(new freezeEvent());
         }   // ignore if player is above threshold or dashing
         // Debug.Log("Entity Hit!");
 
@@ -89,6 +102,15 @@ public class hasHealth : MonoBehaviour
         StartCoroutine(invincibilityTimer());
 
         currentHealth -= damage;
+    }
+
+    public void heal(int amt)
+    {
+        currentHealth += amt; 
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
     }
 
     IEnumerator invincibilityTimer()
@@ -102,4 +124,14 @@ public class hasHealth : MonoBehaviour
     {
         return currentHealth;
     }
+
+    public int getMaxHealth()
+    {
+        return maxHealth;
+    }
+
+    public void endHitAnimation()
+    {
+        EventBus.Publish<unfreezeEvent>(new unfreezeEvent());
+    }   
 }

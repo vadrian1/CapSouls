@@ -21,6 +21,7 @@ public enum BossAttackType
 
 public class BossLogic : MonoBehaviour
 {
+    public float updateCycle = .25f;
     public bool passive = false;        
     public float movementSpeed;
     public float dashAttackDistanceMin = 25f;
@@ -66,7 +67,7 @@ public class BossLogic : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(.25f);
+            yield return new WaitForSeconds(updateCycle);
             if (passive)
             {
                 continue;
@@ -79,7 +80,7 @@ public class BossLogic : MonoBehaviour
             }   // Dash Attack
             else if (directionToPlayer.magnitude > mediumDistance)
             {
-                if (attackChance < .6f) AttackLogic(BossAttackType.Thrust);
+                if (attackChance < .4f) AttackLogic(BossAttackType.Thrust);
             }
             else if (directionToPlayer.magnitude > close)
             {
@@ -95,7 +96,7 @@ public class BossLogic : MonoBehaviour
             }
             else if (directionToPlayer.magnitude < superClose)
             {
-                if (attackChance < .9f) AttackLogic(BossAttackType.Spin);
+                if (attackChance < .85f) AttackLogic(BossAttackType.Spin);
                 else dashBackwards();
             }
         }
