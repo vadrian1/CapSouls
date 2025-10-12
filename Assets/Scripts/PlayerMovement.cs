@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
 {
 
     public float movementSpeed;
-    public Transform cameraTransform;
+    Transform cameraTransform;
     public InputAction playerControls;
     public float jumpHeight = 2f;
     public float gravity = -9.81f;
@@ -45,6 +45,7 @@ public class PlayerMovement : MonoBehaviour
         totalVelocity = Vector3.zero;
         canDashNow = true;
         Cursor.lockState = CursorLockMode.Locked;
+        cameraTransform = Camera.main.transform;
         EventBus.Subscribe<freezeEvent>(_Freeze);
         EventBus.Subscribe<unfreezeEvent>(_Unfreeze);
     }
@@ -110,6 +111,8 @@ public class PlayerMovement : MonoBehaviour
             AirMovement(playerMovement.normalized);
         }
     }
+
+    // NOT MY CODE!!! Taken from: https://www.reddit.com/r/Unity3D/comments/dcmvf5/i_replicated_the_source_engines_air_strafing/
     void AirMovement(Vector3 vector3)
     {
         // project the velocity onto the movevector
@@ -245,11 +248,11 @@ public class PlayerMovement : MonoBehaviour
 
     void _Freeze(freezeEvent pevent)
     {
-        frozen = true;
+        if (gameObject == pevent.gameObject) frozen = true;
     }
 
     void _Unfreeze(unfreezeEvent endevent)
     {
-        frozen = false;
+        if (gameObject == endevent.gameObject) frozen = false;
     }
 }

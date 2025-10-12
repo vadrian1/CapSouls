@@ -5,8 +5,11 @@ using UnityEngine.InputSystem;
 
 public class RotateSwordWithPlayer : MonoBehaviour
 {
-    public Transform camTransform;
-
+    Transform camTransform;
+    private void Start()
+    {
+        camTransform = Camera.main.transform;
+    }
     private void Update()
     {
         Vector3 Forward = camTransform.forward;

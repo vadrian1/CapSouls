@@ -3,6 +3,7 @@ using UnityEngine;
 public class RotateEnemyTowardsCharacter : MonoBehaviour
 {
     public float rotationSpeed = 45f;
+    public bool rotate90 = false;
 
     Transform playerTransform;
     Transform bossTransform;
@@ -28,6 +29,7 @@ public class RotateEnemyTowardsCharacter : MonoBehaviour
         
         playerDirection = playerPosition - bossPosition;
         targetRotation = Quaternion.LookRotation(playerDirection);
+        if (rotate90) targetRotation *= Quaternion.Euler(0, 90f, 0);
         bossTransform.rotation = Quaternion.RotateTowards(
             bossTransform.rotation,
             targetRotation,

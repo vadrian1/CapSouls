@@ -32,6 +32,7 @@ public class BossLogic : MonoBehaviour
     public float distanceToPlayerAfterDash = 10f;
     public float backwardsDashPower;
     public Animator bossAnims;
+    bool active = false;
     
     
     
@@ -54,7 +55,7 @@ public class BossLogic : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (!active) return;
         directionToPlayer = UtilFuncs.FindDirectionToItem(playerTransform, bossTransform);
         if(isAttacking)
         {
@@ -67,6 +68,11 @@ public class BossLogic : MonoBehaviour
     {
         while (true)
         {
+            if (!active)
+            {
+                yield return null;
+                continue;
+            }
             yield return new WaitForSeconds(updateCycle);
             if (passive)
             {
@@ -214,6 +220,11 @@ public class BossLogic : MonoBehaviour
             float attackAnimLength = bossAnims.GetCurrentAnimatorStateInfo(0).length;
             Invoke(nameof(resetAttack), attackAnimLength);
         }
+    }
+
+    public void ActivateBoss()
+    {
+        active = true;
     }
 
     void OnDrawGizmosSelected ()

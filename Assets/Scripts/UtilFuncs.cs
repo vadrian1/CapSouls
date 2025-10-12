@@ -5,7 +5,8 @@ public static class UtilFuncs
 {
     public static bool IsGrounded(Transform transform)
     {
-        return Physics.Raycast(transform.position, -Vector3.up, 1.1f);
+        return Physics.Raycast(transform.position, -Vector3.up, 1.1f,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
     }
 
     public static Vector3 FindDirectionToItem(Transform transform1, Transform transform2)
@@ -18,4 +19,31 @@ public static class UtilFuncs
 
         return position1 - position2;
     }
+}
+
+struct PlayerHitEvent
+{
+    public float iFrameTime;
+    public int damage;
+}
+public class freezeEvent
+{
+    public GameObject gameObject;
+    public freezeEvent(GameObject gameObject) { this.gameObject = gameObject; }
+}
+public class unfreezeEvent
+{
+    public GameObject gameObject;
+    public unfreezeEvent(GameObject gameObject) { this.gameObject=gameObject; }
+}
+
+public class AttackDodged
+{
+
+}
+
+public class ActivateEnemies
+{
+    public int setOfEnemies;
+    public ActivateEnemies(int set) { setOfEnemies = set; }
 }

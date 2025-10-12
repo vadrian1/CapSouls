@@ -14,7 +14,7 @@ public class ColorChanger : MonoBehaviour
     {
         matRenderer = GetComponent<Renderer>();
         initColor = matRenderer.material.color;
-        rb = GetComponent<Rigidbody>();
+        rb = transform.parent.GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame

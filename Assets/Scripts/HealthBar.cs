@@ -4,12 +4,17 @@ public class HealthBar : MonoBehaviour
 {
     public RectTransform healthDisplay;
     public hasHealth health;
+    public bool forPlayer = false;
     float healthBarWidth;
     int currHealth;
     float ratio;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (forPlayer)
+        {
+            health = GameObject.Find("Player").GetComponent<hasHealth>();
+        }
         RectTransform rect = GetComponent<RectTransform>();
         healthBarWidth = rect.rect.width;
     }

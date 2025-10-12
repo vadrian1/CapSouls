@@ -2,19 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-struct PlayerHitEvent
-{
-    public float iFrameTime;
-    public int damage;
-}
-struct freezeEvent
-{
-
-}
-struct unfreezeEvent
-{
-    
-}
 public class hasHealth : MonoBehaviour
 {
     public int startingHealth = 10;
@@ -67,7 +54,7 @@ public class hasHealth : MonoBehaviour
     {
         if (invincible)
         {
-            Debug.Log("Entity is Invincible");
+            // Debug.Log("Entity is Invincible");
             return;
         }
         if (other.tag == "PlayerWeapon" && !isPlayer)
@@ -79,19 +66,29 @@ public class hasHealth : MonoBehaviour
             subtractHealth(other.GetComponent<weaponInfo>().weaponDamage);
         }
     }
-    
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (invincible) return;
+        if (other.tag == "EnemyWeapon" && isPlayer)
+        {
+            subtractHealth(other.GetComponent<weaponInfo>().weaponDamage);
+        }
+    }   // for damage overtime
+
     private void subtractHealth(int damage)
     {
         if (isPlayer)
         {
             if (playerMovementObject.getHorizontalVelocityMag() >= playerVelocityInvincibility || playerMovementObject.isDashing())
             {
-                Debug.Log("Attack Dodged!");
+                // Debug.Log("Attack Dodged!");
+                EventBus.Publish<AttackDodged>(new AttackDodged());
                 return;
             }
             hitEvent.damage = damage;
             EventBus.Publish<PlayerHitEvent>(hitEvent);
-            EventBus.Publish<freezeEvent>(new freezeEvent());
+            EventBus.Publish<freezeEvent>(new freezeEvent(gameObject));
         }   // ignore if player is above threshold or dashing
         // Debug.Log("Entity Hit!");
 
@@ -132,6 +129,6 @@ public class hasHealth : MonoBehaviour
 
     public void endHitAnimation()
     {
-        EventBus.Publish<unfreezeEvent>(new unfreezeEvent());
+        EventBus.Publish<unfreezeEvent>(new unfreezeEvent(gameObject));
     }   
 }

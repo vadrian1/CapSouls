@@ -1,5 +1,130 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &742875153057361532
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3104834960199829855}
+  - component: {fileID: 5447192119666411038}
+  - component: {fileID: 5456299420670768499}
+  - component: {fileID: 2041121482167371342}
+  - component: {fileID: 8533285415981091276}
+  m_Layer: 0
+  m_Name: SpinHitbox
+  m_TagString: EnemyWeapon
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3104834960199829855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742875153057361532}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4563558319305335700}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5447192119666411038
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742875153057361532}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &5456299420670768499
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742875153057361532}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2041121482167371342
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742875153057361532}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 1.5, y: 1, z: 1.5}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8533285415981091276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742875153057361532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01165df612e20c942a63fb90eb5c788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::weaponInfo
+  weaponDamage: 25
 --- !u!1 &1028952228861491313
 GameObject:
   m_ObjectHideFlags: 0
@@ -11,12 +136,11 @@ GameObject:
   - component: {fileID: 21280874854881698}
   - component: {fileID: 8709268052074907516}
   - component: {fileID: 960659506173250490}
-  - component: {fileID: 3679197717874748782}
   - component: {fileID: 7075682729676561107}
   - component: {fileID: 8642203392368125180}
   - component: {fileID: 208740836628013154}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Sword
   m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -94,27 +218,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3679197717874748782
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1028952228861491313}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!136 &7075682729676561107
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -132,7 +235,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 1.2
@@ -272,6 +375,7 @@ GameObject:
   - component: {fileID: 4337150665063152318}
   - component: {fileID: 413963540544615693}
   - component: {fileID: 2425801125152572932}
+  - component: {fileID: 460934805313877321}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -308,6 +412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rotationSpeed: 45
+  rotate90: 0
 --- !u!114 &2425801125152572932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,9 +425,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7954e82ef8116304fa2e2d2a277ac23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  updateCycle: 0.4
+  passive: 1
+  movementSpeed: 850
   dashAttackDistanceMin: 35
+  maxDistance: 25
+  mediumDistance: 18.5
+  close: 10
+  superClose: 6.5
   distanceToPlayerAfterDash: 12.5
-  AttackSet: {fileID: 2545642933425483330}
+  backwardsDashPower: 1
+  bossAnims: {fileID: 3572960579343605309}
+--- !u!54 &460934805313877321
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2885319940003025143}
+  serializedVersion: 5
+  m_Mass: 15
+  m_LinearDamping: 15
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 116
+  m_CollisionDetection: 0
 --- !u!1 &2897476155737491616
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,6 +478,7 @@ GameObject:
   - component: {fileID: 8850712465003547936}
   - component: {fileID: 3572960579343605309}
   - component: {fileID: 3085432961681711385}
+  - component: {fileID: 3923686591828421386}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -359,6 +500,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6812951441157725404}
+  - {fileID: 3104834960199829855}
   m_Father: {fileID: 4337150665063152318}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5940918929289576556
@@ -499,6 +641,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43b43783b4ac9d747972de57342e340e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  SwordCollider: {fileID: 7075682729676561107}
+  HiltCollider: {fileID: 1381398557962069728}
+  HandCollider: {fileID: 5326156195698831683}
+--- !u!114 &3923686591828421386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897476155737491616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80fc411e35760d45a32af33c7daa601, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::hasHealth
+  startingHealth: 500
+  playerVelocityInvincibility: 0
+  iFramesAfterHit: 1
 --- !u!1 &5643830502954017084
 GameObject:
   m_ObjectHideFlags: 0
@@ -511,9 +671,10 @@ GameObject:
   - component: {fileID: 5738513109247855821}
   - component: {fileID: 3703898054735617888}
   - component: {fileID: 5326156195698831683}
+  - component: {fileID: 82221737784525804}
   m_Layer: 0
   m_Name: Cube (1)
-  m_TagString: Untagged
+  m_TagString: EnemyWeapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -606,10 +767,23 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &82221737784525804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5643830502954017084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01165df612e20c942a63fb90eb5c788c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::weaponInfo
+  weaponDamage: 35
 --- !u!1 &6091016980225101060
 GameObject:
   m_ObjectHideFlags: 0
@@ -718,7 +892,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -744,7 +918,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6812951441157725404}
-  - component: {fileID: 2545642933425483330}
   m_Layer: 0
   m_Name: BossSword
   m_TagString: Untagged
@@ -769,16 +942,3 @@ Transform:
   - {fileID: 161218375289617681}
   m_Father: {fileID: 4563558319305335700}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2545642933425483330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8646296419075700284}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86075fa73219c434d9be9039f17c279a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  BossSwordAnimator: {fileID: 3572960579343605309}
